@@ -126,10 +126,14 @@ the survey app, and the free plan's ceiling means it can never bill you.
 - **Idioms (Latin III).** Two games with the same cards: Latin phrase, word for word, natural English.
   *Idioms: class relay* is the whole class against its own best time (any number of devices; a wrong
   card adds seconds). *Idioms: team race* makes teams of about three (5 → 3 + 2, 4 → 2 + 2) racing the
-  same idioms (a wrong card freezes the team); with 3 students, play the relay. Pick the **Idiom set**
-  (one per reading). A new reading's handout becomes a set with
+  same idioms (a wrong card freezes the team); with 3 students, play the relay. Pick the **Idiom set**:
+  *Via Latina IX–XI*, *Cornelia's letter*, or both together for the fall final (that one is "Newest
+  Latin III"). A new reading's handout becomes a set with
   `python tools/export_idioms.py <handout.json> --id <id> --corpus latin-iii --title "<title>"`; idioms
   close enough in meaning to be mistaken for each other go in that script's `NEAR` list first.
+- **Quis dīxit? (Latin II).** The six quotations of the fall final: the Latin, who said it, and the
+  translation. A class relay made for three devices: one card is on the screen (the Latin or the
+  English), and the class finds the other two, which are spread across the devices.
 
 ## What is stored, and for how long
 

@@ -6,7 +6,11 @@ repo, because the reading is an in-copyright book. This script copies ONLY the s
 phrase (at most a few words), the owner's own word-for-word and natural English renderings, the group
 heading and the chapter-and-line reference -- and never the handout's notes or anything longer.
 
-    python tools/export_idioms.py SOURCE.json --id vl0912 --corpus latin-iii --title "Via Latina IX–XII"
+    python tools/export_idioms.py SOURCE.json --id vl0911 --corpus latin-iii --title "Via Latina IX–XI" --skip XII
+
+Several SOURCE files make one combined set. --skip XII leaves out every row cited from that chapter (the
+class never read it). --max-words raises the length limit for a text that is ancient and out of
+copyright (Cornelia's letter); the default protects a modern textbook.
 
 A set with the same id is replaced; other sets are kept, in file order (the newest set of a class is the
 LAST one of that class: the host's "Newest Latin III" picks it).
@@ -28,30 +32,34 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "idioms.json"
 MAX_LATIN_WORDS = 5          # a card is a phrase, never a passage (the book is in copyright)
 
-NEAR = {
-    "vl0912": [
-        # fighting: "make an attack", "commit a battle", "carry war", "they had been fighting", "attacking Saguntum"
-        ("impetum facere", "proelium committere"),
-        ("impetum facere", "bellum gerere"),
-        ("proelium committere", "bellum gerere"),
-        ("impetum facere", "propter oppugnātiōnem Saguntī"),
-        ("proelium committere", "multōs iam annōs … pugnābant"),
-        ("bellum gerere", "multōs iam annōs … pugnābant"),
-        # going away: "make a withdrawal" / "walk out", "carry back the foot" / "retreat", "turn aside", "from the back"
-        ("sēcessiōnem facere", "pedem referre"),
-        ("sēcessiōnem facere", "iter flectere"),
-        ("pedem referre", "iter flectere"),
-        ("pedem referre", "ā tergō"),
-        # feelings that seize you
-        ("metus nōbilēs invādit", "Gāium … furor … capit"),
-        # "think little of" / "resent"; "least" / "not at all" / "no longer"
-        ("parvī facere", "aegrē ferre"),
-        ("minimē", "iam nōn"),
-        ("minimē", "parvī facere"),
-        # "while Cornelia was still alive" / "drive a life" = "live"
-        ("Corneliā adhūc vīvā", "vītam agere"),
-    ],
-}
+VL_NEAR = [
+    # fighting: "make an attack", "commit a battle", "carry war", "they had been fighting", "attacking Saguntum"
+    ("impetum facere", "proelium committere"),
+    ("impetum facere", "bellum gerere"),
+    ("proelium committere", "bellum gerere"),
+    ("impetum facere", "propter oppugnātiōnem Saguntī"),
+    ("proelium committere", "multōs iam annōs … pugnābant"),
+    ("bellum gerere", "multōs iam annōs … pugnābant"),
+    # going away: "make a withdrawal" / "walk out", "carry back the foot" / "retreat", "turn aside", "from the back"
+    ("sēcessiōnem facere", "pedem referre"),
+    ("sēcessiōnem facere", "iter flectere"),
+    ("pedem referre", "iter flectere"),
+    ("pedem referre", "ā tergō"),
+]
+QUIN = "nē id quidem potest opitulārī, quīn … adversēre"
+CORNELIA_NEAR = [
+    ("nē id quidem", QUIN),                                   # "not even that"
+    ("fierī nōn potest", QUIN),                               # "not able" / "can keep you from"
+    ("tantum … quantum", "tantum labōris"),                   # "so much"
+    ("tantum … quantum", "neque pulchrius cuiquam atque mihi"),   # "as ... as"
+    ("multō tempore", "in omnem vītam"),                      # a long stretch of time
+]
+CROSS_NEAR = [                                                # one from Via Latina, one from Cornelia
+    ("multōs iam annōs … pugnābant", "multō tempore"),        # "for many years" / "for a long time"
+    ("parvī facere", "nefās habēre"),                         # what someone thinks of a thing
+    ("parvī facere", "quam minimum"),                         # "little"
+]
+NEAR = {"vl0911": VL_NEAR, "cornelia": CORNELIA_NEAR, "final26": VL_NEAR + CORNELIA_NEAR + CROSS_NEAR}
 
 
 def slug(latin):
@@ -62,7 +70,9 @@ def slug(latin):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("source")
+    ap.add_argument("source", nargs="+")
+    ap.add_argument("--skip", action="append", default=[], help="a chapter to leave out, e.g. XII")
+    ap.add_argument("--max-words", type=int, default=MAX_LATIN_WORDS)
     ap.add_argument("--id", required=True, help="letters and digits, 16 at most (the host stores it)")
     ap.add_argument("--corpus", required=True, help="the class, e.g. latin-iii")
     ap.add_argument("--title", required=True)
@@ -70,21 +80,24 @@ def main():
     if not re.fullmatch(r"[A-Za-z0-9]{1,16}", a.id):
         sys.exit("--id must be 1-16 letters or digits")
 
-    src = json.loads(Path(a.source).read_text(encoding="utf-8"))
     idioms, seen = [], {}
-    for sec in src["sections"]:
-        for grp in sec["groups"]:
-            for row in grp["rows"]:
-                latin, where, literal, english = (str(x).strip() for x in row)
-                words = [w for w in latin.split() if w != "…"]
-                if len(words) > MAX_LATIN_WORDS:
-                    sys.exit(f"{latin!r} is {len(words)} words: a card is a short phrase (copyright)")
-                key = slug(latin)
-                if key in seen:
-                    sys.exit(f"two idioms make the key {key!r}")
-                seen[key] = latin
-                idioms.append({"key": key, "latin": latin, "literal": literal, "english": english,
-                               "group": grp["name"], "where": where})
+    rows = []
+    for path in a.source:
+        src = json.loads(Path(path).read_text(encoding="utf-8"))
+        rows += [(grp["name"], row) for sec in src["sections"] for grp in sec["groups"] for row in grp["rows"]]
+    for group, row in rows:
+        latin, where, literal, english = (str(x).strip() for x in row)
+        if where.split()[0] in a.skip:
+            continue
+        words = [w for w in latin.split() if w != "…"]
+        if len(words) > a.max_words:
+            sys.exit(f"{latin!r} is {len(words)} words: a card is a short phrase (copyright)")
+        key = slug(latin)
+        if key in seen:
+            sys.exit(f"two idioms make the key {key!r}")
+        seen[key] = latin
+        idioms.append({"key": key, "latin": latin, "literal": literal, "english": english,
+                       "group": group, "where": where})
 
     by_latin = {i["latin"]: i for i in idioms}
     for x, y in NEAR.get(a.id, []):

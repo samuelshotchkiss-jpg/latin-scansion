@@ -36,6 +36,7 @@
   // is the derivatives one (four columns; a word has several derivatives, one chosen per run); idioms.js
   // brings a three-column kit (Latin phrase, word for word, natural English). opts.kit, default DERIV_KIT.
   //   KINDS, KIND_LABEL    the columns, in order, and their labels
+  //   promptKinds          (optional) which columns may be the prompt; default all of them
   //   usable(w)            is this row complete?
   //   variant(w, below)    the per-run choice inside a row (a derivative), or null; `below(n)` is the dice
   //   text(w, kind, v)     the text of one card
@@ -58,7 +59,7 @@
     const usable = words.filter((w) => w && w.key && kit.usable(w));
     if (usable.length < 2) throw new Error("A set needs at least two " + kit.nouns);
     const count = opts.count > 0 ? Math.min(opts.count, usable.length) : usable.length;
-    const K = kit.KINDS, pace = opts.prompt || "rotate", shift = below(K.length);
+    const K = kit.promptKinds || kit.KINDS, pace = opts.prompt || "rotate", shift = below(K.length);
     const steps = shuffled(usable).slice(0, count).map((w, i) => ({
       w, d: kit.variant(w, below), pk: pace === "rotate" ? K[(shift + i) % K.length] : pace,
     }));

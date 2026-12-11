@@ -1,0 +1,5 @@
+/* quotes.css -- "Quis dīxit?" (quotes.js) uses the derivatives relay's cards (derivatives.css); this adds
+   only its two new kinds of card, and smaller type for whole sentences. AGPL-3.0. */
+.dr-live-card.dr-live-speaker, .dr-live-mine .dr-live-card.dr-live-speaker { border-left-color: var(--missing); }
+.dr-live-card.dr-live-english, .dr-live-mine .dr-live-card.dr-live-english { border-left-color: var(--ok); }
+.dr-live-speaker .dr-live-face { font-weight: 700; }

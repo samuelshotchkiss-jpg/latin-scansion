@@ -39,11 +39,15 @@ describe("the data file", () => {
       for (const w of s.idioms) for (const k of ["key", "latin", "literal", "english", "group"]) assert.ok(w[k], `${w.key}: ${k}`);
     }
   });
-  test("the Via Latina IX–XII set: 32 idioms, each Latin card a short phrase (the book is in copyright)", () => {
-    const s = DATA.sets.find((x) => x.id === "vl0912");
-    assert.equal(s.corpus, "latin-iii");
-    assert.equal(s.idioms.length, 32);
-    for (const w of s.idioms) assert.ok(w.latin.split(/\s+/).filter((x) => x !== "…").length <= 5, w.latin);
+  test("the sets: Via Latina IX–XI (no chapter XII), Cornelia, and both together for the final", () => {
+    const of = (id) => DATA.sets.find((x) => x.id === id);
+    assert.deepEqual(DATA.sets.map((s) => s.id), ["vl0911", "cornelia", "final26"]);
+    assert.equal(of("vl0911").idioms.length, 24);
+    assert.equal(of("cornelia").idioms.length, 19);
+    assert.deepEqual(of("final26").idioms.map((w) => w.key), [...of("vl0911").idioms, ...of("cornelia").idioms].map((w) => w.key));
+    for (const s of DATA.sets) for (const w of s.idioms) assert.doesNotMatch(w.where, /^XII /, w.latin);
+    // the textbook is in copyright: its cards are short phrases (Cornelia's letter is ancient)
+    for (const w of of("vl0911").idioms) assert.ok(w.latin.split(/\s+/).filter((x) => x !== "…").length <= 5, w.latin);
     assert.doesNotMatch(RAW, /_note|CLOSED|translations/, "the handout's notes stay out of the public repo");
   });
   test("near pairs name real idioms and go both ways", () => {
@@ -58,6 +62,7 @@ describe("the data file", () => {
     const near = (a, b) => byKey.get(a).near.includes(b);
     assert.ok(near("impetum-facere", "proelium-committere"));
     assert.ok(near("secessionem-facere", "pedem-referre"));
+    assert.ok(near("multo-tempore", "multos-iam-annos-pugnabant"), "a pair across the two readings");
   });
   test("no card text appears twice in a column", () => {
     for (const k of KIT.KINDS) assert.equal(new Set(IDIOMS.map((w) => w[k])).size, IDIOMS.length, k);
@@ -76,8 +81,8 @@ describe("a wrong card never also fits", () => {
     assert.equal(I.mayDecoy(w, w), false);
     assert.equal(I.mayDecoy(w, byKey.get("proelium-committere")), false);
     assert.equal(I.mayDecoy(byKey.get("proelium-committere"), w), false);
-    assert.equal(I.mayDecoy(w, byKey.get("minime")), true);
-    assert.equal(I.mayDecoy(w, Object.assign({}, byKey.get("minime"), { english: "attack" })), false);
+    assert.equal(I.mayDecoy(w, byKey.get("in-dies")), true);
+    assert.equal(I.mayDecoy(w, Object.assign({}, byKey.get("in-dies"), { english: "attack" })), false);
   });
   for (const n of [1, 2, 3, 4, 5]) {
     test(n + " device" + (n > 1 ? "s" : "") + ", every prompt kind, many seeds: each column has exactly one card that fits", () => {

@@ -23,8 +23,10 @@ Licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (see
   answers and the reasons given.
 - The live game's idiom cards, `data/idioms.json`: the choice of idioms, their word-for-word and
   natural English renderings and their groups. The Latin phrases on them are short quotations (a few
-  words each) from the textbook the class reads (Via Latina IX–XII), used for teaching; that book's
-  own text is not in this repository.
+  words each) from the textbook the class reads (Via Latina IX–XI), used for teaching, and from
+  Cornelia's letter, which is ancient; the textbook's own text is not in this repository.
+- The live game's quotation cards, `data/quotes.json`: the choice of sentences and their English
+  translations. The Latin sentences (Copernicus, Galileo, Harvey, Newton, Linnaeus) are public domain.
 - The hexameter jumbles' word tiles, `data/jumbles.json`: how each line is cut into tiles, the
   grammatical roles given to its words, and their scansion.
 - HTML pages and the project's Markdown documentation (e.g. `README.md` and this file).
