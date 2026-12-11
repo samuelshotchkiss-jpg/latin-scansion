@@ -13,6 +13,7 @@
     ['jumbles.html', 'Hexameter jumbles'],
     ['vowels.html', 'Vowels'],
     ['devices.html', 'Literary devices'],
+    ['idioms.html', 'Idioms'],
     ['quiz.html', 'Practice quiz'],
     ['live.html', 'Play live'],
   ];

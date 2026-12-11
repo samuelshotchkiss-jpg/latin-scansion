@@ -162,6 +162,18 @@ It is a page of its own: it shares nothing with the scansion practice, and it st
 in the browser. Its data, [`data/devices.json`](data/devices.json), is generated from the same
 pool the quiz is drawn from, so the practice and the quiz cannot disagree.
 
+## Idioms
+
+**Idioms** (`idioms.html`) is the same matching game for Latin III's "Idioms to watch out for"
+lists: each row is one idiom, with its **Latin**, what it says **word for word**, and what it
+means in **natural English**. *Given* picks the column already filled in (the Latin by default;
+*nothing* makes all three cards), *List* picks the handout, and *Show the handout's headings*
+gives each row its group as a hint. After Check, each row names where the class met it.
+
+It reads [`data/idioms.json`](data/idioms.json), the same cards the live game's idiom modes deal,
+and it never puts two idioms that mean nearly the same thing (their `near` lists) on one board, so
+a card can fit only one row. Like Devices, it stores nothing in the browser.
+
 ## Practice quiz
 
 A third page, **Practice quiz** (`quiz.html`), makes a whole practice version of the Meter &

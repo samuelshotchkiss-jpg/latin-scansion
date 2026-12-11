@@ -1,0 +1,16 @@
+/* idioms.css -- the Idioms page (idioms.html). It borrows the Literary devices page's layout
+   (devices.css, the dv- classes); only what differs is here. */
+/* three equal columns; on a phone devices.css stacks them (so this rule stays above that width) */
+@media (min-width: 40.01rem) {
+  .id-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
+}
+.dv-card.id-latin { border-left-color: var(--accent); }
+.dv-card.id-literal { border-left-color: var(--missing); }
+.dv-card.id-english { border-left-color: var(--ok); }
+.id-fixed .dv-face { gap: 0; }
+.id-fixed-literal, .id-fixed-english { color: var(--ink); font-weight: 600; font-size: 1rem; }
+/* the handout's heading (a hint) and, after Check, the chapter and line */
+.id-hint {
+  grid-column: 1 / -1; font-size: .78rem; color: var(--muted); font-style: italic; padding: 0 .25rem;
+}
+.id-controls select { max-width: 100%; }
