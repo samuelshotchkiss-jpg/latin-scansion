@@ -1,0 +1,50 @@
+/* matchprogress.css -- the progress bar and panel of the row-matching games (matchprogress.js).
+   AGPL-3.0. THE TRUE COPY IS latin-scansion's; latindictionary-latiniii2627 keeps a byte-identical
+   copy. Each colour falls back through the scansion app's tokens, then the dictionary's. */
+.mp-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0 0 .9rem;
+  padding: .45rem .7rem; border-radius: 10px; font-size: .92rem;
+  background: var(--panel, var(--secondary-bg, #fff));
+  border: 1px solid var(--line, var(--border-color, #ddd));
+  color: var(--ink, var(--text-color, #222));
+}
+.mp-stats { flex: 1; min-width: 12rem; }
+.mp-clock { font-variant-numeric: tabular-nums; font-weight: 700; }
+.mp-open, .mp-primary, .mp-reset, .mp-x {
+  font: inherit; cursor: pointer; border-radius: 999px; padding: .3rem .8rem;
+  border: 1px solid var(--accent, var(--accent-color, #2f5d8a));
+  background: var(--panel, var(--secondary-bg, #fff)); color: var(--accent, var(--accent-color, #2f5d8a));
+}
+.mp-primary { background: var(--accent, var(--accent-color, #2f5d8a)); color: #fff; }
+.mp-reset { border-color: var(--bad, var(--danger-color, #b03030)); color: var(--bad, var(--danger-color, #b03030)); font-size: .85rem; }
+.mp-x { border: none; font-size: 1.4rem; line-height: 1; padding: 0 .4rem; }
+
+.mp-dialog {
+  width: min(34rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 2rem); padding: 0;
+  border: 1px solid var(--line, var(--border-color, #ddd)); border-radius: 12px;
+  background: var(--panel, var(--secondary-bg, #fff)); color: var(--ink, var(--text-color, #222));
+}
+.mp-dialog::backdrop { background: rgba(0, 0, 0, .35); }
+.mp-head { display: flex; justify-content: space-between; align-items: center; padding: .7rem 1rem;
+  border-bottom: 1px solid var(--line, var(--border-color, #ddd)); }
+.mp-head h2 { margin: 0; font-size: 1.15rem; }
+.mp-body { padding: .7rem 1rem; }
+.mp-body h3 { margin: 1rem 0 .35rem; font-size: .95rem; }
+.mp-big { font-weight: 600; margin: 0 0 .7rem; }
+.mp-list { display: grid; grid-template-columns: minmax(0, 1fr) 7rem 3.5rem; gap: .6rem; align-items: center; margin: .35rem 0; font-size: .9rem; }
+.mp-meter { display: flex; height: .6rem; border-radius: 999px; overflow: hidden;
+  background: var(--line, var(--border-color, #ddd)); }
+.mp-fill { background: var(--ok, var(--study-list-color, #2e7d4f)); }
+.mp-seen { background: color-mix(in srgb, var(--ok, var(--study-list-color, #2e7d4f)) 35%, transparent); }
+.mp-n { text-align: right; font-variant-numeric: tabular-nums; }
+.mp-note { font-size: .8rem; color: var(--muted, #666); margin: .4rem 0; }
+.mp-badges, .mp-bests { margin: 0; padding-left: 1.1rem; font-size: .9rem; }
+.mp-badges { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.mp-badges li { padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--line, var(--border-color, #ddd)); }
+.mp-badges .mp-none { border: none; color: var(--muted, #666); padding: 0; }
+.mp-name { display: block; margin: .3rem 0 .5rem; font-size: .9rem; }
+.mp-name input { font: inherit; padding: .25rem .4rem; width: min(16rem, 100%); }
+.mp-foot { padding: .5rem 1rem .8rem; border-top: 1px solid var(--line, var(--border-color, #ddd)); }
+/* a row's mastery, after Check: ●●○○ */
+.mp-dots { grid-column: 1 / -1; justify-self: end; font-size: .75rem; letter-spacing: .1em;
+  color: var(--ok, var(--study-list-color, #2e7d4f)); }

@@ -12,6 +12,10 @@ Several SOURCE files make one combined set. --skip XII leaves out every row cite
 class never read it). --max-words raises the length limit for a text that is ancient and out of
 copyright (Cornelia's letter); the default protects a modern textbook.
 
+--mirror FILE also writes every set of this class (--corpus) to FILE: the class's own app has a
+self-study page for the idioms (Latin III: latindictionary-latiniii2627/idioms.html), and keeps its
+own copy so that each app stands alone. Pass it on every export, or the copy falls behind.
+
 A set with the same id is replaced; other sets are kept, in file order (the newest set of a class is the
 LAST one of that class: the host's "Newest Latin III" picks it).
 
@@ -76,6 +80,9 @@ def main():
     ap.add_argument("--id", required=True, help="letters and digits, 16 at most (the host stores it)")
     ap.add_argument("--corpus", required=True, help="the class, e.g. latin-iii")
     ap.add_argument("--title", required=True)
+    ap.add_argument("--mirror", action="append", default=[], metavar="FILE",
+                    help="also write this class's sets to FILE (the class's own app, e.g. "
+                         "../latindictionary-latiniii2627/idioms.json); repeatable")
     a = ap.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9]{1,16}", a.id):
         sys.exit("--id must be 1-16 letters or digits")
@@ -123,6 +130,17 @@ def main():
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{a.id}: {len(idioms)} idioms -> {OUT.relative_to(ROOT)} ({len(sets)} set(s))")
+    for m in a.mirror:
+        mine = [s for s in sets if s["corpus"] == a.corpus]
+        mirror = {
+            "_about": f"Idiom cards for {a.corpus}'s self-study page (idioms.html). A COPY written by "
+                      "latin-scansion's tools/export_idioms.py --mirror, from the same handouts as the "
+                      "live game's data/idioms.json; do not edit by hand. Latin phrases are short "
+                      "quotations; the English is the owner's own. CC BY-NC-SA 4.0 (see COPYRIGHT.md).",
+            "sets": mine,
+        }
+        Path(m).write_text(json.dumps(mirror, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"  mirror: {len(mine)} {a.corpus} set(s) -> {m}")
 
 
 if __name__ == "__main__":

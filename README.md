@@ -158,8 +158,18 @@ space where it belongs; **Check** marks each card right or wrong. Tick *Names ar
 for a harder round. The quiz shows the Latin alone, so the English starts hidden;
 tick *Show the English* to see the translations.
 
-It is a page of its own: it shares nothing with the scansion practice, and it stores nothing
-in the browser. Its data, [`data/devices.json`](data/devices.json), is generated from the same
+**Progress** (`matchprogress.js`, tested by `tests/matchprogress.test.js`): each device has a
+mastery level, raised by a row right at its first Check and dropped by a miss, and a new round
+deals the devices a student most needs (missed, never seen, or due again after a few days).
+Points, a daily streak, badges, and *Time me* (a best time per board size; a Check with a red card
+adds 10 seconds). **My progress** shows it all and downloads a report page to hand in on Canvas.
+With *Names are cards too* the rows are interchangeable: a right set of cards is right in any row.
+
+It is a page of its own: it shares nothing with the scansion practice. Its progress is kept only in
+the browser, under its own key (`latinScansion.devices.v1`), apart from the scansion progress;
+nothing is sent anywhere. Latin III's Idioms page (in the Latin III dictionary,
+`latindictionary-latiniii2627`) is the same game and keeps a byte-identical copy of
+`matchprogress.js` and `matchprogress.css`: change them here, then copy them over. Its data, [`data/devices.json`](data/devices.json), is generated from the same
 pool the quiz is drawn from, so the practice and the quiz cannot disagree.
 
 ## Practice quiz
@@ -183,7 +193,7 @@ whole sentences of three to five lines, four when there is a four-line one. The 
 the same `data/devices.json`, which lists every passage the quiz could set from the lines the
 class has read so far. Each practice quiz has a five-digit number, kept in the page's address, so
 a reload or a bookmark brings it back; the teacher's versions have four digits and cannot be
-rebuilt here. Like the Devices page, it stores nothing in the browser.
+rebuilt here. It stores nothing in the browser.
 
 ## Live class game
 
