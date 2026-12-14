@@ -1,0 +1,32 @@
+{
+  "name": "Gingerbread Domus (Latin I)",
+  "levels": [
+    {"name": "Exceeds Expectations", "points": 10},
+    {"name": "Meets Expectations", "points": 8},
+    {"name": "Approaches Expectations", "points": 6},
+    {"name": "Working On It", "points": 4},
+    {"name": "Does Not Meet Expectations", "points": 0}
+  ],
+  "criteria": [
+    {
+      "name": "Blueprint",
+      "descriptions": [
+        "Neat, organized, all required elements accurately labeled. Evidence of creativity (not just a typical Roman domus).",
+        "Neat, organized, and labeled. Some creativity (e.g., one additional element beyond the typical domus).",
+        "Quickly drawn, missing some required elements, inaccurately or incompletely labeled.",
+        "Incomplete sketch, missing many required elements, inaccurately and incompletely labeled.",
+        "An incomplete sketch with a few words, missing most of the required elements."
+      ]
+    },
+    {
+      "name": "Model",
+      "descriptions": [
+        "Neat, thoughtfully constructed model with all architectural elements. The house is able to stand up on its own.",
+        "Model able to stand up on its own but either messy (e.g., too much icing) or lacking any detail (just crackers and icing).",
+        "Model may not stand up on its own, broken in some places or falling apart. Contains all required elements. Messy or lacking detail.",
+        "Model cannot stand up on its own, is broken or falling apart. Missing some elements. Messy and lacking detail.",
+        "Model is incomplete."
+      ]
+    }
+  ]
+}
