@@ -122,6 +122,9 @@ CONSONANTAL_SU = re.compile(r"su[āa][vd]|su[ēe](?:sc|t)")   # suāvis, suāde�
 # consonant they still scan, but only as a spondaic fifth foot (nōmen Iūlō, dēbēbit Iāsōn, Gaetūlus
 # Iarbās) -- every spondaic fifth in the app was one of these. Bare forms; add a name when you meet one.
 VOCALIC_I_NAME = re.compile(r"iul(?:us|i|o|um|e)|iason\w*|iarb\w*")
+# Forms of eō, "go", with no prefix: i-it, i-is-se, i-ē-re, i-e-rat, i-ēns. The first i is a vowel, against
+# iam, iēcit, iecur, iēiūnus. Read as a consonant, Aen. 1.376 nōmen iit still scanned -- wrongly.
+VOCALIC_I_EO = re.compile(r"ii\w*|ier(?:e|unt|a|i)\w*|iens")
 MAX_DEVIATIONS = 4        # non-default choices per line; bounds the stage-2 search
 ADVANCED = {"hiatus", "synizesis", "correption", "diphthong split", "hypermetry", "lengthened syllable",
             "ignored cluster", "word-initial cluster makes position"}
@@ -204,7 +207,7 @@ def parse_word(t: str, ws: int, wi: int, proper: bool, pick) -> list[Unit]:
                     continue
             if c == "i" and nxt and is_vowel(nxt):
                 if i == 0:                                              # iam, iubeō, Iūnō
-                    if VOCALIC_I_NAME.fullmatch(bare(t)):               # Iūlus, Iāsōn, Iarbās
+                    if VOCALIC_I_NAME.fullmatch(bare(t)) or VOCALIC_I_EO.fullmatch(bare(t)):   # Iūlus, iit
                         pass
                     elif pick(("initial i", wi), [("consonantal", 0, 1), ("vocalic", 2, 2)]) == "consonantal":
                         units.append(Unit("C", ws, ws + 1, wi))
@@ -218,7 +221,9 @@ def parse_word(t: str, ws: int, wi: int, proper: bool, pick) -> list[Unit]:
                         units.append(Unit("C", ws + i, ws + i + 1, wi, count=2, halves="jj"))
                         i += 1
                         continue
-                elif PREFIX_BEFORE_I.match(t[:i]):                      # coniugis, iniūria, obiectus
+                elif PREFIX_BEFORE_I.match(t[:i]) or (t[:i] == "per" and base(nxt) == "u"):
+                    # coniugis, iniūria, obiectus; and per- before iūs, iūrō (per-jū-ri-a), where no
+                    # form of eō can stand (per-i-it, per-i-ē-re have another vowel next)
                     # Where the stem is iungō, iuvō, iūs, iaceō or iaciō -- an i before u or a, or before
                     # the e of -iec-/-iēc- -- the i is a consonant unless the meter says otherwise:
                     # con-jūnx, ad-jū-tus, sub-jec-ta. Before any other vowel it is the i of eō, "go"

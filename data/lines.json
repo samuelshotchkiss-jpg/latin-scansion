@@ -83580,12 +83580,12 @@
  },
  {
   "citation": "Aen. 1.39",
-  "text": "quippe vetor fātīs. Pallāsne exūrere classem",
+  "text": "quippe vetor fātīs. Pallasne exūrere classem",
   "scans": true,
   "stage": 1,
   "penalty": 0,
   "ambiguous": false,
-  "level": 6,
+  "level": 7,
   "advanced": false,
   "feet": [
    "LSS",
@@ -83597,6 +83597,7 @@
   ],
   "flags": [
    "elision",
+   "greekiness",
    "h, x, z",
    "muta cum liquida at word start",
    "qu"
@@ -83690,10 +83691,11 @@
    {
     "start": 24,
     "end": 25,
-    "text": "ā",
+    "text": "a",
     "accent": true,
     "mark": "L",
-    "why": "long vowel",
+    "why": "two consonants",
+    "followed_by": "sn",
     "syllable": [
      23,
      26
@@ -83787,7 +83789,16 @@
     ]
    }
   ],
-  "difficult_words": [],
+  "difficult_words": [
+   {
+    "word": "Pallasne",
+    "start": 20,
+    "end": 28,
+    "why": [
+     "its macron was hard to settle"
+    ]
+   }
+  ],
   "passage": "Aeneid I",
   "passage_order": 5
  },
@@ -100024,7 +100035,7 @@
  },
  {
   "citation": "Aen. 1.247",
-  "text": "hic tamen ille urbem Patavī sēdēsque locāvit",
+  "text": "hīc tamen ille urbem Patavī sēdēsque locāvit",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -100047,11 +100058,10 @@
    {
     "start": 1,
     "end": 2,
-    "text": "i",
+    "text": "ī",
     "accent": true,
     "mark": "L",
-    "why": "two consonants",
-    "followed_by": "ct",
+    "why": "long vowel",
     "syllable": [
      0,
      4
@@ -102958,7 +102968,7 @@
  },
  {
   "citation": "Aen. 1.261",
-  "text": "hīc tibi (fābor enim, quandō haec tē cūra remordet,",
+  "text": "hic tibi (fābor enim, quandō haec tē cūra remordet,",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -102981,10 +102991,11 @@
    {
     "start": 1,
     "end": 2,
-    "text": "ī",
+    "text": "i",
     "accent": true,
     "mark": "L",
-    "why": "long vowel",
+    "why": "two consonants",
+    "followed_by": "ct",
     "syllable": [
      0,
      4
@@ -126887,7 +126898,7 @@
   "advanced": false,
   "feet": [
    "LL",
-   "LL",
+   "LSS",
    "LL",
    "LSS",
    "LSS",
@@ -126938,24 +126949,35 @@
     "start": 10,
     "end": 11,
     "text": "e",
-    "mark": "L",
-    "why": "two consonants",
-    "followed_by": "ni",
+    "mark": "S",
+    "why": "short vowel",
+    "followed_by": "n",
     "syllable": [
      9,
-     13
+     11
+    ]
+   },
+   {
+    "start": 13,
+    "end": 14,
+    "text": "i",
+    "accent": true,
+    "mark": "S",
+    "why": "short vowel",
+    "syllable": [
+     11,
+     14
     ]
    },
    {
     "start": 14,
     "end": 15,
     "text": "i",
-    "accent": true,
     "mark": "L",
     "why": "two consonants",
     "followed_by": "td",
     "syllable": [
-     13,
+     14,
      18
     ]
    },
@@ -141774,7 +141796,7 @@
  },
  {
   "citation": "Aen. 4.84",
-  "text": "aut gremiō Ascanium genitōris imāgine captā",
+  "text": "aut gremiō Ascanium genitōris imāgine capta",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -141994,7 +142016,7 @@
    {
     "start": 42,
     "end": 43,
-    "text": "ā",
+    "text": "a",
     "mark": "L",
     "why": "final syllable",
     "syllable": [
@@ -142403,7 +142425,7 @@
  },
  {
   "citation": "Aen. 4.87",
-  "text": "exercet portusve aut prōpugnācula bellō",
+  "text": "exercet portūsve aut prōpugnācula bellō",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -142475,11 +142497,10 @@
    {
     "start": 12,
     "end": 13,
-    "text": "u",
+    "text": "ū",
     "accent": true,
     "mark": "L",
-    "why": "two consonants",
-    "followed_by": "sv",
+    "why": "long vowel",
     "syllable": [
      11,
      14
@@ -149373,7 +149394,7 @@
  },
  {
   "citation": "Aen. 4.196",
-  "text": "prōtinus ad rēgem cursus dētorquet Iarbān",
+  "text": "prōtinus ad rēgem cursūs dētorquet Iarbān",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -149480,10 +149501,9 @@
    {
     "start": 22,
     "end": 23,
-    "text": "u",
+    "text": "ū",
     "mark": "L",
-    "why": "two consonants",
-    "followed_by": "sd",
+    "why": "long vowel",
     "syllable": [
      21,
      25
@@ -152574,7 +152594,7 @@
  },
  {
   "citation": "Aen. 4.318",
-  "text": "dulce meum, miserēre domus lābentis et istam,",
+  "text": "dulce meum, miserēre domūs lābentis et istam,",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -152704,10 +152724,9 @@
    {
     "start": 24,
     "end": 25,
-    "text": "u",
+    "text": "ū",
     "mark": "L",
-    "why": "two consonants",
-    "followed_by": "sl",
+    "why": "long vowel",
     "syllable": [
      23,
      27
@@ -162966,7 +162985,7 @@
  },
  {
   "citation": "Aen. 4.590",
-  "text": "flāventisque abscissa comās 'prō Iuppiter! ībit",
+  "text": "flāventīsque abscissa comās 'prō Iuppiter! ībit",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -163012,11 +163031,10 @@
    {
     "start": 7,
     "end": 8,
-    "text": "i",
+    "text": "ī",
     "accent": true,
     "mark": "L",
-    "why": "two consonants",
-    "followed_by": "squ",
+    "why": "long vowel",
     "syllable": [
      6,
      9
@@ -174430,7 +174448,7 @@
  },
  {
   "citation": "Aen. 4.644",
-  "text": "interfūsa genās et pallida morte futūra,",
+  "text": "interfūsa genās et pallida morte futūrā,",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -174620,7 +174638,7 @@
    {
     "start": 38,
     "end": 39,
-    "text": "a",
+    "text": "ā",
     "mark": "L",
     "why": "final syllable",
     "syllable": [
@@ -175249,7 +175267,7 @@
  },
  {
   "citation": "Aen. 4.648",
-  "text": "hic, postquam Īliacās vestīs nōtumque cubīle",
+  "text": "hīc, postquam Īliacās vestīs nōtumque cubīle",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -175272,11 +175290,10 @@
    {
     "start": 1,
     "end": 2,
-    "text": "i",
+    "text": "ī",
     "accent": true,
     "mark": "L",
-    "why": "two consonants",
-    "followed_by": "cp",
+    "why": "long vowel",
     "syllable": [
      0,
      5
@@ -175452,7 +175469,7 @@
  },
  {
   "citation": "Aen. 4.649",
-  "text": "cōnspexit, paulum lacrimīs et mente morātā",
+  "text": "cōnspexit, paulum lacrimīs et mente morāta",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -175632,7 +175649,7 @@
    {
     "start": 41,
     "end": 42,
-    "text": "ā",
+    "text": "a",
     "mark": "L",
     "why": "final syllable",
     "syllable": [
@@ -178407,7 +178424,7 @@
  },
  {
   "citation": "Aen. 4.663",
-  "text": "dīxerat, atque illam mediā inter tālia ferrō",
+  "text": "dīxerat, atque illam media inter tālia ferrō",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -178534,7 +178551,7 @@
    {
     "start": 25,
     "end": 26,
-    "text": "ā",
+    "text": "a",
     "mark": "elided"
    },
    {

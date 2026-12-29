@@ -131,7 +131,7 @@ def build() -> dict:
                 if ch not in "iIī" or i + 1 >= len(w) or base(w[i + 1]) not in VOWELS:
                     continue
                 if i == 0 and base(w[1]) == "i":
-                    continue                    # iit: Aen. 1.376 reads it as one syllable (synizesis)
+                    continue                    # iit (Aen. 1.376): i-it, the i of eō with no prefix; not asked
                 p, before = ws + i, plain(w[:i])
                 prev_cons = i > 0 and (base(w[i - 1]) not in VOWELS or w[i - 2:i].lower() == "qu")
                 k = at.get(p)
