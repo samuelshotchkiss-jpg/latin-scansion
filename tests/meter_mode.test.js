@@ -27,7 +27,7 @@ test("settings are legal for the shell and every option names a real kind and pa
   const set = Live.encodeSettings(def, Live.defaultSettings(def));
   const back = Live.decodeSettings(def, set);
   assert.deepEqual(back.kinds, ["plain", "elision", "mcl"]);
-  assert.equal(back.passages.length, 6);
+  assert.equal(back.passages.length, M.PASSAGE_OPTIONS.length);
   assert.equal(back.rounds, 20);
   assert.equal(back.seconds, 12);
 });

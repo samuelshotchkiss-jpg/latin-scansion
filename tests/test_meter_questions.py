@@ -60,7 +60,8 @@ class Shape(unittest.TestCase):
         src = (ROOT / "app.js").read_text(encoding="utf-8")
         names = re.search(r"const KIND_NAMES = (\[.*?\]);", src).group(1)
         labels = json.loads(names.replace("'", '"'))
-        self.assertEqual(labels, [mq.KINDS[mq.KIND_OF_LEVEL[k]]["label"] for k in range(1, 8)] + ["Advanced"])
+        self.assertEqual(labels, [mq.KINDS[mq.KIND_OF_LEVEL[k]]["label"] for k in range(1, 8)]
+                         + ["Advanced", "Where vowels meet"])      # Practice only: neither is a kind of question here
 
     def test_reasons_use_only_the_apps_markup(self):
         for q in QS:

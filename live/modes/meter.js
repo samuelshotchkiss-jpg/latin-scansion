@@ -55,6 +55,8 @@
     ["pyramus", "Pyramus and Thisbe", "Pyramus and Thisbe"],
     ["daedalus", "Daedalus and Icarus", "Daedalus and Icarus"],
     ["cumae", "The Gates of Cumae", "The Gates of Cumae"],
+    // new passages go LAST: a saved game's ticks are a bit mask over this order (live/common.js)
+    ["medea", "Medea in the Metamorphoses", "Medea in the Metamorphoses"],
   ];
   const PASSAGE_OF = Object.fromEntries(PASSAGE_OPTIONS.map((o) => [o[0], o[2]]));
   const BANK_URL = "data/meter_questions.json";

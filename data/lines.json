@@ -99591,7 +99591,7 @@
  },
  {
   "citation": "Aen. 1.245",
-  "text": "unde per ōra novem vastō cum murmure montis",
+  "text": "unde per ōra novem vāstō cum murmure montis",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -99697,11 +99697,10 @@
    {
     "start": 20,
     "end": 21,
-    "text": "a",
+    "text": "ā",
     "accent": true,
     "mark": "L",
-    "why": "two consonants",
-    "followed_by": "st",
+    "why": "long vowel",
     "syllable": [
      19,
      22
@@ -113877,7 +113876,7 @@
  },
  {
   "citation": "Aen. 1.313",
-  "text": "bīna manū lātō crispāns hastīlia ferrō.",
+  "text": "bīna manū lātō crīspāns hastīlia ferrō.",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -113968,11 +113967,10 @@
    {
     "start": 17,
     "end": 18,
-    "text": "i",
+    "text": "ī",
     "accent": true,
     "mark": "L",
-    "why": "two consonants",
-    "followed_by": "sp",
+    "why": "long vowel",
     "syllable": [
      15,
      19
@@ -118028,7 +118026,7 @@
  },
  {
   "citation": "Aen. 1.333",
-  "text": "errāmus ventō hūc vastīs et flūctibus āctī.",
+  "text": "errāmus ventō hūc vāstīs et flūctibus āctī.",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -118117,11 +118115,10 @@
    {
     "start": 19,
     "end": 20,
-    "text": "a",
+    "text": "ā",
     "accent": true,
     "mark": "L",
-    "why": "two consonants",
-    "followed_by": "st",
+    "why": "long vowel",
     "syllable": [
      18,
      21
@@ -147355,7 +147352,7 @@
  },
  {
   "citation": "Aen. 4.186",
-  "text": "lūce sedet cūstōs aut summī culmine tēctī",
+  "text": "lūce sedet custōs aut summī culmine tēctī",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -147424,10 +147421,11 @@
    {
     "start": 12,
     "end": 13,
-    "text": "ū",
+    "text": "u",
     "accent": true,
     "mark": "L",
-    "why": "long vowel",
+    "why": "two consonants",
+    "followed_by": "st",
     "syllable": [
      11,
      14
@@ -148748,7 +148746,7 @@
  },
  {
   "citation": "Aen. 4.193",
-  "text": "nunc hiemem inter sē luxū, quam longa, fovēre",
+  "text": "nunc hiemem inter sē lūxū, quam longa, fovēre",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -148765,7 +148763,6 @@
   ],
   "flags": [
    "elision",
-   "h, x, z",
    "qu"
   ],
   "nuclei": [
@@ -148852,11 +148849,10 @@
    {
     "start": 22,
     "end": 23,
-    "text": "u",
+    "text": "ū",
     "accent": true,
     "mark": "L",
-    "why": "two consonants",
-    "followed_by": "x",
+    "why": "long vowel",
     "syllable": [
      21,
      24
