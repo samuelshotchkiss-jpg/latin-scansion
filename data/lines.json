@@ -98148,7 +98148,7 @@
  },
  {
   "citation": "Aen. 1.238",
-  "text": "hoc equidem occāsum Troiae trīstīsque ruīnās",
+  "text": "hōc equidem occāsum Troiae trīstīsque ruīnās",
   "scans": true,
   "stage": 1,
   "penalty": 0,
@@ -98172,14 +98172,13 @@
    {
     "start": 1,
     "end": 2,
-    "text": "o",
+    "text": "ō",
     "accent": true,
     "mark": "L",
-    "why": "two consonants",
-    "followed_by": "c",
+    "why": "long vowel",
     "syllable": [
      0,
-     3
+     2
     ]
    },
    {
@@ -98344,13 +98343,6 @@
    }
   ],
   "doubled": [
-   {
-    "at": 2,
-    "as": [
-     "c",
-     "c"
-    ]
-   },
    {
     "at": 23,
     "as": [
